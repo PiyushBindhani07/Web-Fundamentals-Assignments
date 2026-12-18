@@ -1,4 +1,4 @@
-// Creating the student object
+
 const student = {
     name: "Rahul",
     age: 20,
@@ -10,7 +10,7 @@ console.log(student.name);
 console.log(student.age);
 console.log(student.course);
 console.log(student.marks);
-// Object creation
+
 const employee = {
     name: "Amit",
     age: 25,
@@ -20,7 +20,7 @@ const employee = {
 console.log(employee["name"]);
 console.log(employee["department"]);
 console.log(employee["salary"]);
-// Creating the product object
+
 const product = {
     productName: "Laptop",
     brand: "Dell",
@@ -28,12 +28,12 @@ const product = {
     stock: 10
 };
 console.log(product);
-// Initial object
+
 const student2 = {
     name: "Priya",
     age: 21
 };
-// Adding new properties
+
 student.course = "Python";
 student.marks = 90;
 console.log(student);
@@ -41,11 +41,11 @@ const student3 = {
     name: "Priya",
     age: 21
 };
-// Adding new properties
+
 student.course = "Python";
 student.marks = 90;
 student.city = "Mumbai";
-// Displaying the updated object
+
 console.log(student3);
 const car = {
     brand: "Honda",
@@ -116,7 +116,7 @@ const student4 = {
     }
 };
 student4.introduce();
-// Creating the nested object
+
 const collegeStudent = {
     name: "Amit",
     age: 21,
