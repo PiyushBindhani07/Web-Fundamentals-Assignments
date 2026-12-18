@@ -1,0 +1,122 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Q2 - Retrieve Student Name</title>
+</head>
+<body>
+  <button id="displayBtn">Display Student Name</button>
+  <h1 id="displayName">Heading</h1>
+
+  <script>
+    document.getElementById("displayBtn").addEventListener("click", () => {
+      const name = localStorage.getItem("studentName");
+      const heading = document.getElementById("displayName");
+
+      if (name) {
+        heading.innerText = name;
+      } else {
+        heading.innerText = "No student name found.";
+      }
+    });
+  </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Q3 - Save and Display Email</title>
+</head>
+<body>
+  <h2>Save & Display Email</h2>
+  <input type="email" id="emailInput" placeholder="Enter email address">
+  <button id="saveEmailBtn">Save</button>
+  <p id="displayedEmail"></p>
+
+  <script>
+    document.getElementById("saveEmailBtn").addEventListener("click", () => {
+      const email = document.getElementById("emailInput").value;
+      if (email.trim() !== "") {
+        localStorage.setItem("userEmail", email);
+        document.getElementById("displayedEmail").innerText = `Stored Email: ${localStorage.getItem("userEmail")}`;
+      }
+    });
+  </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Q4 - Remove Stored Data</title>
+</head>
+<body>
+  <h2>Remove Username</h2>
+  <p id="usernameDisplay"></p>
+  <button id="removeBtn">Remove</button>
+  <p id="statusMessage"></p>
+
+  <script>
+    
+    if (!localStorage.getItem("username")) {
+      localStorage.setItem("username", "JohnDoe");
+    }
+
+    const usernameDisplay = document.getElementById("usernameDisplay");
+    const statusMessage = document.getElementById("statusMessage");
+
+    const currentUsername = localStorage.getItem("username");
+    usernameDisplay.innerText = currentUsername ? `Current Username: ${currentUsername}` : "No username stored.";
+
+    document.getElementById("removeBtn").addEventListener("click", () => {
+      localStorage.removeItem("username");
+      usernameDisplay.innerText = "No username stored.";
+      statusMessage.innerText = "Username removed successfully.";
+    });
+  </script>
+</body> -->
+<!-- </html> -->
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Q5 - Save and Retrieve City Name</title>
+</head>
+<body>
+  <h2>City Name Manager</h2>
+  <input type="text" id="cityInput" placeholder="Enter city name"><br><br>
+  
+  <button id="saveCityBtn">Save City</button>
+  <button id="displayCityBtn">Display City</button>
+
+  <p id="cityDisplay"></p>
+
+  <script>
+
+    document.getElementById("saveCityBtn").addEventListener("click", () => {
+      const city = document.getElementById("cityInput").value;
+      if (city.trim() !== "") {
+        localStorage.setItem("cityName", city);
+        alert("City saved!");
+      }
+    });
+
+    
+    document.getElementById("displayCityBtn").addEventListener("click", () => {
+      const storedCity = localStorage.getItem("cityName");
+      const cityDisplay = document.getElementById("cityDisplay");
+
+      if (storedCity) {
+        cityDisplay.innerText = `Saved City: ${storedCity}`;
+      } else {
+        cityDisplay.innerText = "No city name found in storage.";
+      }
+    });
+  </script>
+</body>
+</html> -->
+

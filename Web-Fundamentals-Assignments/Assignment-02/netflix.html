@@ -1,0 +1,491 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix India - Watch TV Shows Online, Watch Movies Online</title>
+    
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #000;
+            color: #fff;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 8%;
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+        }
+        .logo {
+            color: #e50914;
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+        .nav-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .lang-select {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: 1px solid #666;
+            padding: 7px 14px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .signin-btn {
+            background-color: #e50914;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .signin-btn:hover {
+            background-color: #c11119;
+        }
+        .hero {
+            min-height: 90vh;
+            background: 
+                linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.9) 100%),
+                repeating-linear-gradient(45deg, #141414 0px, #141414 20px, #1f080a 20px, #1f080a 40px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px 60px 20px;
+            border-bottom: 8px solid #232323;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            max-width: 680px;
+            margin: 0 auto 16px auto;
+            line-height: 1.2;
+        }
+        .hero-content .price-text {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+        .sub-text {
+            font-size: 1rem;
+            color: #ddd;
+            margin-bottom: 16px;
+        }
+        .email-form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+        .email-form input {
+            flex: 1;
+            padding: 16px;
+            font-size: 16px;
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid #666;
+            border-radius: 4px;
+            color: white;
+        }
+        .email-form input:focus {
+            outline: 2px solid #fff;
+        }
+        .get-started-btn {
+            background-color: #e50914;
+            color: white;
+            border: none;
+            padding: 16px 26px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .get-started-btn:hover {
+            background-color: #c11119;
+        }
+        .trending-section {
+            padding: 50px 10%;
+            border-bottom: 8px solid #232323;
+        }
+        .trending-section h2 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+        .trending-row {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        .poster-card {
+            min-width: 170px;
+            height: 240px;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            border: 1px solid #333;
+        }
+        .card-1 { background: linear-gradient(135deg, #4b0000, #111); }
+        .card-2 { background: linear-gradient(135deg, #0b2545, #111); }
+        .card-3 { background: linear-gradient(135deg, #3b1d4a, #111); }
+        .card-4 { background: linear-gradient(135deg, #1b4332, #111); }
+        .card-5 { background: linear-gradient(135deg, #5c2b00, #111); }
+        .rank-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1;
+        }
+        .poster-title {
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .feature {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 70px 10%;
+            border-bottom: 8px solid #232323;
+            gap: 50px;
+        }
+        .feature.reverse {
+            flex-direction: row-reverse;
+        }
+        .feature-text {
+            flex: 1;
+        }
+        .feature-text h2 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .feature-text p {
+            font-size: 1.25rem;
+            color: #ccc;
+            line-height: 1.4;
+        }
+        .device-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        .tv-frame {
+            width: 380px;
+            height: 230px;
+            background: #141414;
+            border: 10px solid #2c2c2c;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(229, 9, 20, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .tv-frame span {
+            color: #e50914;
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+        }
+        .tv-frame small {
+            color: #888;
+            margin-top: 8px;
+        }
+        .phone-frame {
+            width: 240px;
+            height: 320px;
+            background: #111;
+            border: 8px solid #2c2c2c;
+            border-radius: 24px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        .download-bar {
+            background: #000;
+            border: 2px solid #444;
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .download-info h4 {
+            font-size: 0.9rem;
+        }
+        .download-info p {
+            font-size: 0.75rem;
+            color: #0071eb;
+        }
+        .faq-section {
+            padding: 70px 15%;
+            border-bottom: 8px solid #232323;
+        }
+        .faq-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        details {
+            background-color: #2d2d2d;
+            margin-bottom: 10px;
+            transition: background 0.2s;
+        }
+
+        details:hover {
+            background-color: #414141;
+        }
+
+        summary {
+            padding: 22px 25px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::after {
+            content: "+";
+            font-size: 2rem;
+            font-weight: 300;
+        }
+
+        details[open] summary::after {
+            content: "×";
+        }
+
+        details p {
+            padding: 20px 25px;
+            font-size: 1.15rem;
+            line-height: 1.5;
+            border-top: 1px solid #000;
+            color: #eee;
+        }
+        footer {
+            padding: 60px 10%;
+            color: #b3b3b3;
+        }
+
+        footer p {
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-width: 150px;
+        }
+
+        .footer-col a {
+            color: #b3b3b3;
+            font-size: 0.88rem;
+            text-decoration: underline;
+        }
+
+        .footer-col a:hover {
+            color: #fff;
+        }
+
+        .netflix-india {
+            margin-top: 30px;
+            font-size: 0.88rem;
+            color: #888;
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 20px 5%;
+            }
+            .logo {
+                font-size: 26px;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .email-form {
+                flex-direction: column;
+            }
+            .feature, .feature.reverse {
+                flex-direction: column;
+                text-align: center;
+                padding: 50px 6%;
+            }
+            .tv-frame {
+                width: 100%;
+                max-width: 340px;
+            }
+            .faq-section {
+                padding: 50px 6%;
+            }
+            .faq-section h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">NETFLIX</div>
+        <div class="nav-right">
+            <select class="lang-select">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+            </select>
+            <button class="signin-btn">Sign In</button>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Unlimited movies, TV shows and more</h1>
+            <p class="price-text">Starts at ₹149. Cancel at any time.</p>
+            <p class="sub-text">Ready to watch? Enter your email to create or restart your membership.</p>
+            
+            <form class="email-form">
+                <input type="email" placeholder="Email address" required>
+                <button type="submit" class="get-started-btn">Get Started &gt;</button>
+            </form>
+        </div>
+    </section>
+    <section class="trending-section">
+        <h2>Trending Now</h2>
+        <div class="trending-row">
+            <div class="poster-card card-1">
+                <span class="rank-number">1</span>
+                <span class="poster-title">Stranger Things</span>
+            </div>
+            <div class="poster-card card-2">
+                <span class="rank-number">2</span>
+                <span class="poster-title">Money Heist</span>
+            </div>
+            <div class="poster-card card-3">
+                <span class="rank-number">3</span>
+                <span class="poster-title">Sacred Games</span>
+            </div>
+            <div class="poster-card card-4">
+                <span class="rank-number">4</span>
+                <span class="poster-title">Squid Game</span>
+            </div>
+            <div class="poster-card card-5">
+                <span class="rank-number">5</span>
+                <span class="poster-title">The Crown</span>
+            </div>
+        </div>
+    </section>
+    <section class="feature">
+        <div class="feature-text">
+            <h2>Enjoy on your TV</h2>
+            <p>Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
+        </div>
+        <div class="device-container">
+            <div class="tv-frame">
+                <span>NETFLIX</span>
+                <small>4K Ultra HD Streaming</small>
+            </div>
+        </div>
+    </section>
+    <section class="feature reverse">
+        <div class="device-container">
+            <div class="phone-frame">
+                <div class="download-bar">
+                    <div class="download-info">
+                        <h4>Stranger Things</h4>
+                        <p>Downloading...</p>
+                    </div>
+                    <span>⬇</span>
+                </div>
+            </div>
+        </div>
+        <div class="feature-text">
+            <h2>Download your shows to watch offline</h2>
+            <p>Save your favourites easily and always have something to watch.</p>
+        </div>
+    </section>
+    <section class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        
+        <details>
+            <summary>What is Netflix?</summary>
+            <p>Netflix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime, documentaries and more – on thousands of internet-connected devices.</p>
+        </details>
+
+        <details>
+            <summary>How much does Netflix cost?</summary>
+            <p>Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee. Plans range from ₹149 to ₹649 a month. No extra costs, no contracts.</p>
+        </details>
+
+        <details>
+            <summary>Where can I watch?</summary>
+            <p>Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web at netflix.com from your personal computer or on any internet-connected device.</p>
+        </details>
+
+        <details>
+            <summary>How do I cancel?</summary>
+            <p>Netflix is flexible. There are no annoying contracts and no commitments. You can easily cancel your account online in two clicks.</p>
+        </details>
+    </section>
+    <footer>
+        <p>Questions? Call 000-800-919-1694</p>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#">FAQ</a>
+                <a href="#">Investor Relations</a>
+                <a href="#">Privacy</a>
+                <a href="#">Speed Test</a>
+            </div>
+            <div class="footer-col">
+                <a href="#">Help Centre</a>
+                <a href="#">Jobs</a>
+                <a href="#">Cookie Preferences</a>
+                <a href="#">Legal Notices</a>
+            </div>
+            <div class="footer-col">
+                <a href="#">Account</a>
+                <a href="#">Ways to Watch</a>
+                <a href="#">Corporate Information</a>
+                <a href="#">Only on Netflix</a>
+            </div>
+            <div class="footer-col">
+                <a href="#">Media Centre</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+        <div class="netflix-india">Netflix India</div>
+    </footer>
+
+</body>
+</html>

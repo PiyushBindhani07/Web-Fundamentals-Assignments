@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Event Registration - ITM Innovation Carnival 2026</title>
+    <script src="./collegeform.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #5b1e5f;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        nav {
+            background-color: #401543;
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            margin: 0 5px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background-color: #7a2e80;
+            border-radius: 4px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1100px;
+            margin: 20px auto;
+            gap: 20px;
+            padding: 0 15px;
+        }
+
+        main {
+            flex: 3;
+            min-width: 300px;
+        }
+
+        aside {
+            flex: 1;
+            background: #f0e4f2;
+            padding: 15px;
+            border: 1px solid #e6cce9;
+            border-radius: 5px;
+            min-width: 250px;
+            height: fit-content;
+        }
+
+        article, section {
+            background: #d8c2dc;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        img, video, iframe {
+            max-width: 100%;
+            border-radius: 5px;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea,
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .inline-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .inline-group label {
+            font-weight: normal;
+        }
+
+        button[type="submit"] {
+            background-color: #7a2e80;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #5b1e5f;
+        }
+
+        footer {
+            background-color: #5b1e5f;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ITM Innovation Carnival 2026</h1>
+        <p>Inspire, Innovate, and Ignite Your Future</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#register">Register</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="container">
+        <main>
+            <article id="events">
+                <h2>Event Information</h2>
+                <h3>Event Name: Future Creators Fest 2026</h3>
+                <p><strong>Description:</strong> Join us for an exciting college fest featuring innovation challenges, design thinking sessions, coding battles, robotics showcases, and fun tech experiences.</p>
+                <p><strong>Schedule:</strong> December 10, 2026 | 10:00 AM – 6:00 PM</p>
+                <p><strong>Venue Details:</strong> Seminar Hall, ITM Skills University, Kharghar, Navi Mumbai.</p>
+            </article>
+
+            <section id="gallery">
+                <h2>Event Multimedia</h2>
+
+                <h3>Event Poster</h3>
+                <img src="poster.jpg" alt="ITM Innovation Carnival 2026 Poster">
+
+                <h3>Promotional Video</h3>
+                <video controls width="100%">
+                    <source src="promo.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+
+                <h3>Welcome Audio Message</h3>
+                <audio controls>
+                    <source src="welcome.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+
+                <h3>Event Location Map</h3>
+                <iframe
+                    src="https://www.google.com/maps?q=ITM+Skills+University+Kharghar+Navi+Mumbai&output=embed"
+                    width="100%"
+                    height="250"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy">
+                </iframe>
+            </section>
+
+            <section id="register">
+                <h2>Registration Form</h2>
+                <form id="registrationForm" action="#" method="POST">
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name:</label>
+                        <input type="text" id="fullName" name="fullName" required minlength="3" maxlength="50" placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address:</label>
+                        <input type="email" id="email" name="email" required placeholder="example@domain.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number:</label>
+                        <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="college">College Name:</label>
+                        <input type="text" id="college" name="college" required minlength="2" placeholder="Enter your college name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department:</label>
+                        <input type="text" id="department" name="department" required placeholder="Enter your department">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventSelect">Event Selection:</label>
+                        <select id="eventSelect" name="eventSelect" required>
+                            <option value="">-- Select an Event --</option>
+                            <option value="innovation">Innovation Challenge</option>
+                            <option value="robotics">Robotics Arena</option>
+                            <option value="design">Design Sprint</option>
+                            <option value="coding">Coding Contest</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender:</label>
+                        <div class="inline-group">
+                            <input type="radio" id="male" name="gender" value="Male" required>
+                            <label for="male">Male</label>
+
+                            <input type="radio" id="female" name="gender" value="Female">
+                            <label for="female">Female</label>
+
+                            <input type="radio" id="other" name="gender" value="Other">
+                            <label for="other">Other</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Interests:</label>
+                        <div class="inline-group">
+                            <input type="checkbox" id="coding_int" name="interests" value="Coding">
+                            <label for="coding_int">Coding</label>
+
+                            <input type="checkbox" id="design_int" name="interests" value="Design">
+                            <label for="design_int">Design</label>
+
+                            <input type="checkbox" id="robotics_int" name="interests" value="Robotics">
+                            <label for="robotics_int">Robotics</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">Date of Birth:</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentId">Upload Student ID:</label>
+                        <input type="file" id="studentId" name="studentId" accept="image/*,.pdf" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments">Comments / Special Requirements:</label>
+                        <textarea id="comments" name="comments" rows="4" maxlength="200" placeholder="Max 200 characters"></textarea>
+                    </div>
+
+                    <button type="submit">Submit Registration</button>
+                </form>
+            </section>
+        </main>
+
+        <aside>
+            <h3>Important Notice</h3>
+            <p>Registration closes 3 days before the event. Please carry your student ID on the event day.</p>
+
+            <h3>Helpdesk Contact</h3>
+            <p>Email: innovationfest@itm.edu</p>
+            <p>Phone: +91 9123456780</p>
+        </aside>
+    </div>
+
+    <footer id="contact">
+        <p>&copy; 2026 ITM Innovation Carnival Committee. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

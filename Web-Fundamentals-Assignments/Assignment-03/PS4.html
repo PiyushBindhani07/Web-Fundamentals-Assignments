@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive Footer</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; }
+
+  footer {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-areas:
+      "logo links"
+      "bottom bottom";
+  }
+  .logo   { grid-area: logo;   background: #000066; display: flex; justify-content: center; align-items: center; padding: 40px; }
+  .links  { grid-area: links;  background: #2d3db4; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 30px; }
+  .bottom { grid-area: bottom; background: #1f1f1f; color: white; display: flex; justify-content: space-between; padding: 14px 20px; font-size: 13px; }
+  .bottom a { color: white; margin-left: 12px; }
+
+  .logo-box { background: black; color: orange; font-weight: bold; font-size: 28px; padding: 50px 30px; }
+  .links details { color: white; font-size: 13px; }
+  .links summary { font-weight: bold; margin-bottom: 8px; list-style: none; pointer-events: none; }
+  .links ul { list-style: none; padding: 0; margin: 0; }
+  .links li { margin-bottom: 8px; }
+
+  @media (max-width: 900px) {
+    footer { grid-template-columns: 1fr; grid-template-areas: "links" "logo" "bottom"; }
+  }
+
+  @media (max-width: 600px) {
+    footer { grid-template-areas: "bottom" "links" "logo"; }
+    .links { grid-template-columns: 1fr; }
+    .links summary { pointer-events: auto; cursor: pointer; font-size: 15px; }
+    .bottom { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<footer>
+  <div class="logo"><div class="logo-box">LOGO</div></div>
+
+  <div class="links">
+    <details open><summary>Shop</summary><ul><li>Gift cards</li><li>Etsy Registry</li><li>Sitemap</li><li>Etsy blog</li></ul></details>
+    <details open><summary>Sell</summary><ul><li>Sell on Etsy</li><li>Teams</li><li>Forums</li></ul></details>
+    <details open><summary>About</summary><ul><li>Etsy, Inc.</li><li>Policies</li><li>Investors</li><li>Careers</li></ul></details>
+    <details open><summary>Help</summary><ul><li>Help Centre</li><li>Privacy settings</li></ul></details>
+  </div>
+
+  <div class="bottom">
+    <span>India | English (IN) | ₹ (INR)</span>
+    <span>© 2024 Etsy, Inc. <a href="#">Terms of Use</a><a href="#">Privacy</a><a href="#">Regions</a></span>
+  </div>
+</footer>
+
+<script>
+  // On mobile, close the dropdowns at the start (desktop keeps them open)
+  if (window.innerWidth <= 600) {
+    document.querySelectorAll("details").forEach(d => d.removeAttribute("open"));
+  }
+</script>
+</body>
+</html>

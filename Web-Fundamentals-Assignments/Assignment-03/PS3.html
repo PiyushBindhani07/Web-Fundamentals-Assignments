@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Popup Box</title>
+<style>
+  body { margin: 0; height: 100vh; background: #f8f8f8; font-family: Arial, sans-serif; }
+
+
+  button, .info {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  button { background: red; color: white; border: none; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+
+  .info { display: none; background: white; border: 2px solid red; padding: 30px 50px; }
+
+
+  button:active ~ .info { display: block; }
+
+  button:active { opacity: 0; }
+</style>
+</head>
+<body>
+  <button>Read Info</button>
+  <div class="info">This is info</div>
+</body>
+</html>

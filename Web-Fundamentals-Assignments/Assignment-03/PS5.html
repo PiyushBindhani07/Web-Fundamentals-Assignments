@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tom and Jerry</title>
+<style>
+  body { margin: 0; height: 100vh; overflow: hidden;
+         background: linear-gradient(#ff5a6a, #4a8bad); }  /* pink to blue gradient */
+
+  img { position: absolute; bottom: 150px; height: 220px; }
+
+  .tom   { left: 0;   animation: chase 4s linear infinite; }
+  .jerry { left: 350px; animation: run 4s linear infinite; }
+
+  @keyframes chase {
+    0%   { left: 0; }
+    100% { left: 80%; }
+  }
+  @keyframes run {
+    0%   { left: 350px; }
+    100% { left: 90%; }
+  }
+</style>
+</head>
+<body>
+  <img class="tom" src="https://imgs.search.brave.com/zNYjp3igkBvjmPFe3adPU-MiT3QaKC2DHUI7NEw5knI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YTAuZ2lwaHkuY29t/L21lZGlhL3YxLlky/bGtQVGM1TUdJM05q/RXhOR1UyZDNsbE4y/RnhkSGMzYzNSNWJq/WXhOemczYm10bWFH/cHFiMjlwTXpNM2VH/SnJNelV5TnlabGNE/MTJNVjlwYm5SbGNt/NWhiRjluYVdaZllu/bGZhV1FtWTNROWN3/L2NqRnAyRmk5NGxm/MUFXN3JZdi9naXBo/eS5naWY.gif" alt="Tom">
+  <img class="jerry" src="https://imgs.search.brave.com/KKTaT_h7E_MbDzfPMLm0Y2FuPuYknH9HBd4MR7iBwKA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50ZW5vci5jb20v/Zkt1dFZrVzhfMklB/QUFBbS96YWNrMjAw/MS53ZWJw" alt="Jerry">
+</body>
+</html>
