@@ -7,7 +7,7 @@ const studentForm = document.getElementById("studentForm");
 const searchInput = document.getElementById("search");
 const statusMessage = document.getElementById("statusMessage");
 
-// Fetch Students
+
 async function fetchStudents() {
 
   showStatus("Loading students...", "loading");
@@ -40,7 +40,7 @@ async function fetchStudents() {
   }
 }
 
-// Display Students
+
 function renderStudents(list) {
 
   studentTableBody.innerHTML = "";
@@ -89,7 +89,7 @@ function renderStudents(list) {
   });
 }
 
-// Add New Student
+
 studentForm.addEventListener("submit", async (e) => {
 
   e.preventDefault();
@@ -154,7 +154,7 @@ studentForm.addEventListener("submit", async (e) => {
 
 });
 
-// Delete Student
+
 async function deleteStudent(id) {
 
   if (!confirm("Are you sure you want to delete this student?")) {
@@ -188,7 +188,6 @@ async function deleteStudent(id) {
   }
 }
 
-// Search Students
 function renderFilteredStudents() {
 
   const query = searchInput.value.toLowerCase().trim();
@@ -207,7 +206,7 @@ function renderFilteredStudents() {
 
 searchInput.addEventListener("input", renderFilteredStudents);
 
-// Show Status Message
+
 function showStatus(message, type) {
 
   statusMessage.textContent = message;
@@ -216,7 +215,7 @@ function showStatus(message, type) {
 
 }
 
-// Clear Status Message
+
 function clearStatus() {
 
   statusMessage.textContent = "";
@@ -225,5 +224,5 @@ function clearStatus() {
 
 }
 
-// Load Students
+
 fetchStudents();
