@@ -1,7 +1,5 @@
 
-// STUDENT DATA
 
-// Given Dataset
 const students = [
   { id: 1, name: "Rahul", age: 20, marks: 85, course: "JavaScript" },
   { id: 2, name: "Priya", age: 21, marks: 72, course: "Python" },
